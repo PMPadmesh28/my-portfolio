@@ -1,0 +1,564 @@
+/* ==========================================================================
+   Editorial Animations & Reduced Motion Accessibility
+   ========================================================================== */
+
+/* Dynamic Editorial Animated Background */
+.ambient-bg {
+  --mx: 0px;
+  --my: 0px;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  animation: ambientEntrance 1100ms var(--ease-editorial) 250ms forwards;
+}
+
+.ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(23, 20, 18, 0.08) 1px, transparent 1px);
+  background-size: 30px 30px;
+  opacity: 0.55;
+}
+
+.ambient-layer {
+  position: absolute;
+  inset: -40px;
+  will-change: transform;
+}
+
+.ambient-layer-slow {
+  transform: translate3d(calc(var(--mx) * -0.35), calc(var(--my) * -0.35), 0);
+}
+
+.ambient-layer-mid {
+  transform: translate3d(calc(var(--mx) * 0.45), calc(var(--my) * 0.45), 0);
+}
+
+.ambient-layer-fast {
+  transform: translate3d(calc(var(--mx) * 0.85), calc(var(--my) * 0.85), 0);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(68px);
+  will-change: transform;
+}
+
+.ambient-orb-accent {
+  top: -8%;
+  right: -4%;
+  width: clamp(320px, 46vw, 620px);
+  height: clamp(320px, 46vw, 620px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 72, 41, 0.15) 0%,
+    rgba(255, 72, 41, 0.04) 48%,
+    rgba(255, 72, 41, 0) 72%
+  );
+  animation: driftOrbOne 14s ease-in-out infinite;
+}
+
+.ambient-orb-sand {
+  bottom: -10%;
+  left: -6%;
+  width: clamp(340px, 48vw, 660px);
+  height: clamp(340px, 48vw, 660px);
+  background: radial-gradient(
+    circle,
+    rgba(208, 192, 168, 0.65) 0%,
+    rgba(208, 192, 168, 0.18) 50%,
+    rgba(208, 192, 168, 0) 74%
+  );
+  animation: driftOrbTwo 16s ease-in-out infinite;
+}
+
+.ambient-orb-warm {
+  top: 38%;
+  left: 34%;
+  width: clamp(260px, 34vw, 480px);
+  height: clamp(260px, 34vw, 480px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 72, 41, 0.085) 0%,
+    rgba(222, 208, 188, 0.28) 45%,
+    rgba(255, 72, 41, 0) 74%
+  );
+  animation: driftOrbThree 15s ease-in-out infinite;
+}
+
+/* Flowing Editorial SVG Curves */
+.ambient-curves {
+  width: 100%;
+  height: 100%;
+  opacity: 0.95;
+  animation: curvesSway 12s ease-in-out infinite alternate;
+}
+
+.ambient-curve {
+  stroke-linecap: round;
+  stroke-dasharray: 18 14;
+}
+
+.ambient-curve-ink {
+  stroke: rgba(23, 20, 18, 0.11);
+  stroke-width: 1.5;
+  animation: curveDash 14s linear infinite;
+}
+
+.ambient-curve-accent {
+  stroke: rgba(255, 72, 41, 0.22);
+  stroke-width: 1.75;
+  stroke-dasharray: 24 16;
+  animation: curveDashReverse 12s linear infinite;
+}
+
+.ambient-curve-soft {
+  stroke: rgba(119, 113, 110, 0.14);
+  stroke-width: 1.25;
+  stroke-dasharray: 10 18;
+  animation: curveDashSoft 16s linear infinite;
+}
+
+/* Floating Orbital Rings & Abstract Shapes */
+.ambient-ring {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform;
+}
+
+.ambient-ring-one {
+  top: 14%;
+  left: 7%;
+  width: clamp(160px, 21vw, 300px);
+  height: clamp(160px, 21vw, 300px);
+  border: 1.25px solid rgba(23, 20, 18, 0.1);
+  animation: floatRingOne 13s ease-in-out infinite;
+}
+
+.ambient-ring-two {
+  bottom: 12%;
+  right: 9%;
+  width: clamp(130px, 17vw, 250px);
+  height: clamp(130px, 17vw, 250px);
+  border: 1.25px solid rgba(255, 72, 41, 0.22);
+  animation: floatRingTwo 12s ease-in-out infinite;
+}
+
+.ambient-ring-dashed {
+  top: 52%;
+  right: 22%;
+  width: clamp(96px, 12vw, 180px);
+  height: clamp(96px, 12vw, 180px);
+  border: 1px dashed rgba(23, 20, 18, 0.13);
+  animation: spinSlow 24s linear infinite;
+}
+
+.ambient-shape {
+  position: absolute;
+  will-change: transform;
+}
+
+.ambient-shape-pill {
+  top: 26%;
+  right: 14%;
+  width: clamp(64px, 7vw, 108px);
+  height: clamp(24px, 2.8vw, 40px);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 72, 41, 0.24);
+  background: rgba(255, 72, 41, 0.045);
+  animation: floatShapeOne 11s ease-in-out infinite;
+}
+
+.ambient-shape-diamond {
+  bottom: 24%;
+  left: 15%;
+  width: clamp(28px, 3.2vw, 46px);
+  height: clamp(28px, 3.2vw, 46px);
+  border-radius: 6px;
+  border: 1px solid rgba(23, 20, 18, 0.14);
+  background: rgba(23, 20, 18, 0.025);
+  animation: floatShapeTwo 12s ease-in-out infinite;
+}
+
+/* Subtle Animated Particles */
+.ambient-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-particle {
+  position: absolute;
+  border-radius: 999px;
+  will-change: transform, opacity;
+  animation: particleFloat 10s ease-in-out infinite;
+}
+
+.ambient-particle-accent {
+  background-color: rgba(255, 72, 41, 0.42);
+}
+
+.ambient-particle-ink {
+  background-color: rgba(23, 20, 18, 0.22);
+}
+
+@keyframes ambientEntrance {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes driftOrbOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate3d(-56px, 34px, 0) scale(1.09);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(-24px, 58px, 0) scale(1.03);
+    opacity: 0.85;
+  }
+}
+
+@keyframes driftOrbTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(52px, -36px, 0) scale(1.08);
+  }
+  75% {
+    transform: translate3d(20px, -54px, 0) scale(1.03);
+  }
+}
+
+@keyframes driftOrbThree {
+  0%, 100% {
+    transform: translate3d(-24px, 16px, 0) scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate3d(44px, -30px, 0) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes curvesSway {
+  0% {
+    transform: translate3d(0, -14px, 0);
+  }
+  100% {
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes curveDash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -320;
+  }
+}
+
+@keyframes curveDashReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 320;
+  }
+}
+
+@keyframes curveDashSoft {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -280;
+  }
+}
+
+@keyframes floatRingOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(38px, 30px, 0) scale(1.06);
+  }
+}
+
+@keyframes floatRingTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-34px, -28px, 0) scale(1.07);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatShapeOne {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate3d(-28px, 24px, 0) rotate(18deg);
+  }
+}
+
+@keyframes floatShapeTwo {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(20deg);
+  }
+  50% {
+    transform: translate3d(26px, -28px, 0) rotate(72deg);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translate3d(0, 10px, 0) scale(0.85);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(18px, -26px, 0) scale(1.2);
+    opacity: 0.95;
+  }
+}
+
+/* Initial Loading Screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-ink);
+  color: var(--text-on-ink);
+  transition:
+    opacity 450ms var(--ease-editorial),
+    transform 550ms var(--ease-editorial),
+    visibility 550ms;
+}
+
+.loading-screen.is-leaving {
+  opacity: 0;
+  transform: translateY(-12px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loading-inner {
+  text-align: center;
+  padding-inline: 1.5rem;
+}
+
+.loading-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  animation: fadeUpIn 420ms var(--ease-editorial) 80ms forwards;
+}
+
+.loading-name {
+  margin-top: 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 9vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  overflow: hidden;
+}
+
+.loading-name-text {
+  display: inline-block;
+  transform: translateY(105%);
+  animation: slideTextUp 550ms var(--ease-editorial) 160ms forwards;
+}
+
+.loading-bar {
+  margin: 1.25rem auto 0;
+  width: 140px;
+  height: 2px;
+  background-color: rgba(246, 244, 240, 0.16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: progressScale 780ms var(--ease-editorial) 180ms forwards;
+}
+
+/* Page Transition Wrapper */
+.page-transition {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition:
+    opacity 220ms var(--ease-editorial),
+    transform 220ms var(--ease-editorial);
+}
+
+.page-transition.is-exiting {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-transition.is-entering {
+  animation: pageEnter 380ms var(--ease-editorial) both;
+}
+
+/* Letter-by-letter Hero Name Reveal */
+.letter-reveal-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.letter-reveal-char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em);
+  animation: letterUp 520ms var(--ease-editorial) forwards;
+}
+
+/* Staggered Editorial Entrances */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUpIn 520ms var(--ease-editorial) forwards;
+}
+
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+.delay-5 { animation-delay: 400ms; }
+
+/* IntersectionObserver Scroll Reveal (within a page) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 520ms var(--ease-editorial),
+    transform 520ms var(--ease-editorial);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Keyframes */
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideTextUp {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes progressScale {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg,
+  .ambient-layer,
+  .ambient-orb,
+  .ambient-curves,
+  .ambient-curve,
+  .ambient-ring,
+  .ambient-shape,
+  .ambient-particle,
+  .hero-portrait-img,
+  .loading-screen,
+  .loading-eyebrow,
+  .loading-name-text,
+  .loading-bar-fill,
+  .page-transition,
+  .letter-reveal-char,
+  .reveal-up,
+  .scroll-reveal,
+  .btn,
+  .btn svg,
+  .nav-link::after,
+  .mobile-menu {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .loading-screen.is-leaving {
+    display: none;
+  }
+}
